@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageSnap</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="PageSnap" class="logo" />
+        <div>
+          <h1>PageSnap</h1>
+          <p class="subtitle">Full Page &amp; Crop Capture</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="quality-row">
+      <span class="quality-label">Resolution</span>
+      <div class="segmented" id="scale-selector">
+        <button type="button" class="seg-btn" data-mode="native">Native</button>
+        <button type="button" class="seg-btn active" data-mode="retina2x">2× Retina</button>
+      </div>
+    </div>
+
+    <main class="actions">
+      <button id="btn-fullpage" class="action-btn primary">
+        <span class="icon">📄</span>
+        <span class="label">
+          <strong>Capture Full Page</strong>
+          <small>Entire webpage in one crisp shot</small>
+        </span>
+      </button>
+
+      <button id="btn-crop" class="action-btn">
+        <span class="icon">✂️</span>
+        <span class="label">
+          <strong>Crop from Page</strong>
+          <small>Drag to select any region on page</small>
+        </span>
+      </button>
+
+      <button id="btn-visible" class="action-btn">
+        <span class="icon">🖥️</span>
+        <span class="label">
+          <strong>Capture Visible Area</strong>
+          <small>Current viewport only</small>
+        </span>
+      </button>
+    </main>
+
+    <div id="status" class="status hidden">
+      <div class="spinner"></div>
+      <span id="status-text">Capturing...</span>
+    </div>
+
+    <div id="error-box" class="error-box hidden"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

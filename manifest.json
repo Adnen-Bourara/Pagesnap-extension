@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "PageSnap — Full Page & Crop",
+  "version": "1.1.0",
+  "description": "Capture high-resolution full-page screenshots or interactively crop any region directly from the webpage.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "debugger"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PageSnap — Full Page & Crop",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
