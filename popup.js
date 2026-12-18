@@ -36,22 +36,50 @@ function showError(msg) {
   errorBox.classList.remove('hidden');
 }
 
+function isAllowedFileAccess() {
+  return new Promise((resolve) => {
+    if (chrome.extension && chrome.extension.isAllowedFileSchemeAccess) {
+      chrome.extension.isAllowedFileSchemeAccess(resolve);
+    } else {
+      resolve(false);
+    }
+  });
+}
+
 async function getActiveTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab || !tab.id) {
     throw new Error('No active tab found.');
   }
   const url = tab.url || '';
+
   if (
     url.startsWith('chrome://') ||
     url.startsWith('edge://') ||
     url.startsWith('about:') ||
     url.startsWith('chrome-extension://') ||
+    url.startsWith('extension://') ||
+    url.startsWith('devtools://') ||
     url.startsWith('https://chrome.google.com/webstore') ||
-    url.startsWith('https://chromewebstore.google.com')
+    url.startsWith('https://chromewebstore.google.com') ||
+    url.startsWith('https://microsoftedge.microsoft.com/addons')
   ) {
-    throw new Error('Browser system pages cannot be captured due to security restrictions.');
+    throw new Error(
+      'Chrome and Edge block all extensions from capturing internal browser pages (chrome://, edge://, Web Store). Use DevTools (F12 → Ctrl+Shift+P → "Capture full size screenshot") or your OS screenshot tool instead.'
+    );
   }
+
+  if (url.startsWith('file://')) {
+    const allowed = await isAllowedFileAccess();
+    if (!allowed) {
+      const isEdge = navigator.userAgent.includes('Edg/');
+      const extPage = isEdge ? 'edge://extensions' : 'chrome://extensions';
+      throw new Error(
+        `To capture local files, open ${extPage}, click "Details" on PageSnap, and turn on "Allow access to file URLs".`
+      );
+    }
+  }
+
   return tab;
 }
 

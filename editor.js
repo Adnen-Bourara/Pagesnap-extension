@@ -14,7 +14,6 @@ const btnApplyCrop = document.getElementById('btn-apply-crop');
 const btnRedrawCrop = document.getElementById('btn-redraw-crop');
 const btnCancelCrop = document.getElementById('btn-cancel-crop');
 const btnUndo = document.getElementById('btn-undo');
-const btnZoom = document.getElementById('btn-zoom');
 const btnCopy = document.getElementById('btn-copy');
 const btnDownloadPng = document.getElementById('btn-download-png');
 const btnDownloadJpg = document.getElementById('btn-download-jpg');
@@ -269,11 +268,6 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     setCropMode(false);
   }
-});
-
-btnZoom.addEventListener('click', () => {
-  stage.classList.toggle('actual-size');
-  setCropMode(false);
 });
 
 btnCopy.addEventListener('click', () => {
